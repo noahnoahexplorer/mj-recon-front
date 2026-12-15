@@ -1,0 +1,37 @@
+code,name,category,requires_do,product_codes,related_product_codes,aliases,notes
+AO,ANTIOXIDANT IV,IV Drip,1,HP1016,,ao;aot;a o t;antioxidant;iv antioxidant;antioxidant drip;cellavie antioxidant;ao drip,
+HEPA,HEPA (LIVER DETOX),IV Drip,1,HP1017,,hepa;hepa drip;liver detox;hepar,
+NAD,NAD+,IV Drip,1,HP1018,,nad;nad plus;nad drip,
+CHOL,CHOLESTEROL THERAPY,IV Drip,1,HP1025,HP1030,cholesterol;cholesterol drip;cholesterol therapy;chol;chol drip,
+PLAQX,PLAQX & GLUTA IV,IV Drip,1,HP1030,HP1025,plaqx;plaqx gluta;plaque gluta;plaque;plaqx and gluta;fatty liver;fatty liver plaqx gluta,Fatty liver treatment = Plaqx + Gluta
+GLUTA,GLUTATHIONE (ADD-ON),IV Add-on,1,HP1030,,gluta;glutathione;gluthathione;gluthethione;glutathion;gluta tad;tad gluta,Oct-2026 DO data bills gluta add-on as HP1030 PLAQX & GLUTA IV
+VITC,VIT C DRIP,IV Drip,1,HP1050,,vit c;vitc;high dose vit c,
+SKINNY,SKINNY IV,IV Drip,1,HP1052,,skinny;skinny iv,
+AMINO,AMINO ACID IV,IV Drip,1,HP1100,,amino;amino acid;amino acids,
+IB,IMMUNE BOOSTER,IV Drip,1,IB001,,immune booster;immune boost;immunebooster;ib,
+NAC,NAC (N-ACETYLCYSTEINE),IV Add-on,1,,,nac;n acetylcysteine,No product code seen in DO data yet
+R2,R2 INJECTION (GLUTA + VIT C),Injection,1,,,r2,No product code seen in DO data yet
+CELLAVIE_R3,CELLAVIE R3 INFUSION,IV Drip,1,,,cellavie r3;r3,No product code seen in DO data yet
+VITD,VIT D3 INJECTION,Injection,1,HP1023;HSS056,,vit d;vit d3;vitd;vitd3;d3;vit d 3,
+B12,VIT B12 INJECTION,Injection,1,,,b12;vit b12;b 12,No product code seen in DO data yet
+TWINRIX,TWINRIX (HEP A+B VACCINE),Vaccine,1,,,twinrix,No product code seen in DO data yet
+HEPA_VAX,HEPATITIS A VACCINE,Vaccine,1,,,hep a;hepatitis a,Written as 'HEP A' (with a space) in the sheet
+SHINGLES,SHINGLES VACCINE,Vaccine,1,,,shingles;shingrix,No product code seen in DO data yet
+FLU,INFLUENZA VACCINE,Vaccine,1,,,influenza;flu,No product code seen in DO data yet
+EXOSOME,EXOSOME,Regenerative,1,,,exosome;exosomes;exosme;exo;exosome nebu,No product code seen in DO data yet
+HAIR_EXO,HAIR EXOSOME,Aesthetic,1,,,hair exosome,No product code seen in DO data yet
+STEMCELL,STEM CELL THERAPY (100M),Regenerative,1,,,stemcell;stem cell;stem cells;stemcells;100m cell;100m;stemcell 100m;stem cell 100m;100m stemcell,No product code seen in DO data yet
+NK,NK CELL THERAPY,Regenerative,1,,,nk cell;nk cells;nk,No product code seen in DO data yet
+EECP,EECP THERAPY,Therapy,1,,,eecp,No product code seen in DO data yet
+ALLERGEN_CONSULT,ALLERGEN CONSULTATION,Consultation,0,,,allergen consultation;allergen consult;allergen;allergen g101 consultation;allergen g101,
+PRP_CONSULT,PRP HAIR CONSULTATION,Consultation,0,,,prp hair consult;prp hair consultation;prp consult;prp consultation,Sheet remark: collect RM150 fee
+SC_CONSULT,STEM CELL REPORT CONSULTATION,Consultation,0,,,sc report consultation;sc report consult;sc report;stem cell report consultation;stemcell report consultation,
+CONSULT,CONSULTATION (GENERAL),Consultation,0,,,consultation;consult,
+AESTHETIC,AESTHETIC TREATMENT,Aesthetic,1,TT1001;TP1026;TP1027,,aesthetic;aesthetics,Generic - matches any aesthetic product
+BOTOX,BOTOX,Aesthetic,1,TT1001,,botox,
+ELLANSE,ELLANSE,Aesthetic,1,TP1026;TP1027,,ellanse,
+LIVER_ELASTO,LIVER ELASTOGRAPHY,Test,1,,,liver elasto;liver elastography;elastography;fibroscan,No product code seen in DO data yet
+BLOOD_TEST,BLOOD TEST,Test,1,HSS049;HSS050;HSS053;HSS054;HSS048,,blood test;blood tests;follow up blood test;lipid profile;liver function test;lft;fbc;full blood count;hba1c;serum electrolytes;serum cortisol;cortisol;ebv;ca125;ca 125;ca153;ca 153;tumour marker;tumor marker,
+VITD_TEST,VIT D BLOOD TEST,Test,1,HSS048,,vit d blood test;vit d test;vit d3 blood test,
+CTDNA,CT-DNA TEST,Test,1,,,ct dna;ctdna;ct dna test,No product code seen in DO data yet
+STEMCELL_TEST,STEM CELL BLOOD TEST (DHEA / IGF-1),Test,1,,,stemcell blood test;stem cell blood test;dhea;dheas;igf;igf 1;igf1;dhea igf,No product code seen in DO data yet

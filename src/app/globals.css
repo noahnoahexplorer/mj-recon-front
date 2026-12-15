@@ -1,0 +1,477 @@
+@import "tailwindcss";
+
+/* =============================================================================================
+   MJ Desk design system: "Aurora" (light theme)
+
+   Grammar:
+   - A luminous canvas (soft violet / sky / rose light) with white and frosted-glass surfaces
+     floating on it. Depth comes from layered, tinted shadows, never from heavy borders.
+   - Two typefaces: a display serif for the few big moments (greetings, page titles) and a
+     precise sans for everything you read and operate. Numbers are always the sans.
+   - Ink (near-black) is the colour of decisions: primary buttons, selected states.
+   - The aurora gradient (violet -> blue -> cyan) is MJ AI and nothing else: the orb, the
+     composer, AI actions, AI-written records. If it glows, the AI is involved.
+   - Status and recon colours are semantic and always paired with a text label.
+   - The same components serve two modes: `mobile:` and `desktop:` variants follow the
+     `data-view` attribute set by the shell, not the screen width, so the mode is a choice.
+   ============================================================================================= */
+
+@custom-variant mobile (&:where([data-view="mobile"], [data-view="mobile"] *));
+@custom-variant desktop (&:where([data-view="desktop"], [data-view="desktop"] *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font-instrument), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@theme {
+  /* Neutrals: cool, with a breath of violet so white surfaces read as light, not paper. */
+  --color-canvas: oklch(0.972 0.008 285);
+  --color-surface: oklch(1 0 0);
+  --color-subtle: oklch(0.982 0.004 285);
+  --color-muted: oklch(0.957 0.007 285);
+  --color-line: oklch(0.928 0.008 285);
+  --color-line-strong: oklch(0.872 0.012 285);
+  --color-ink: oklch(0.2 0.025 280);
+  --color-ink-2: oklch(0.39 0.02 280);
+  --color-ink-3: oklch(0.545 0.016 280);
+  --color-ink-4: oklch(0.71 0.012 280);
+
+  /* AI accent */
+  --color-accent: oklch(0.56 0.22 287);
+  --color-accent-ink: oklch(0.44 0.2 287);
+  --color-accent-soft: oklch(0.965 0.025 290);
+  --color-accent-line: oklch(0.89 0.06 290);
+
+  /* Semantic */
+  --color-ok: oklch(0.62 0.15 158);
+  --color-ok-ink: oklch(0.4 0.1 160);
+  --color-ok-soft: oklch(0.962 0.035 160);
+  --color-ok-line: oklch(0.88 0.07 160);
+
+  --color-warn: oklch(0.76 0.15 75);
+  --color-warn-ink: oklch(0.46 0.1 62);
+  --color-warn-soft: oklch(0.968 0.045 85);
+  --color-warn-line: oklch(0.89 0.09 85);
+
+  --color-danger: oklch(0.61 0.21 22);
+  --color-danger-ink: oklch(0.47 0.18 22);
+  --color-danger-soft: oklch(0.966 0.022 22);
+  --color-danger-line: oklch(0.89 0.065 22);
+
+  --color-info: oklch(0.61 0.15 245);
+  --color-info-ink: oklch(0.43 0.13 250);
+  --color-info-soft: oklch(0.962 0.024 245);
+  --color-info-line: oklch(0.88 0.055 245);
+
+  /* Shape: generous, continuous-feeling corners */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 26px;
+  --radius-4xl: 34px;
+
+  /* Elevation: soft, layered, tinted towards violet */
+  --shadow-xs: 0 1px 1px oklch(0.25 0.04 280 / 0.05);
+  --shadow-sm: 0 1px 2px oklch(0.25 0.04 280 / 0.06), 0 1px 1px oklch(0.25 0.04 280 / 0.04);
+  --shadow-md: 0 6px 16px -4px oklch(0.25 0.06 280 / 0.1), 0 2px 5px -2px oklch(0.25 0.04 280 / 0.06);
+  --shadow-lg: 0 18px 44px -14px oklch(0.3 0.1 285 / 0.22), 0 5px 14px -5px oklch(0.25 0.04 280 / 0.08);
+  --shadow-xl: 0 36px 80px -24px oklch(0.3 0.12 285 / 0.34), 0 10px 24px -10px oklch(0.25 0.04 280 / 0.12);
+  --shadow-glow: 0 0 0 1px oklch(0.56 0.22 287 / 0.18), 0 10px 40px -10px oklch(0.6 0.24 292 / 0.5);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-fade-in: fade-in 200ms var(--ease-out-soft) both;
+  --animate-rise-in: rise-in 360ms var(--ease-out-soft) both;
+  --animate-pop-in: pop-in 200ms var(--ease-out-soft) both;
+  --animate-sheet-in: sheet-in 340ms var(--ease-out-soft) both;
+  --animate-sheet-out: sheet-out 200ms ease-in both;
+  --animate-sheet-up: sheet-up 380ms var(--ease-out-soft) both;
+  --animate-sheet-down: sheet-down 220ms ease-in both;
+  --animate-overlay-in: fade-in 220ms ease-out both;
+  --animate-overlay-out: fade-out 180ms ease-in both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-ai-flow: ai-flow 3.2s linear infinite;
+  --animate-flash: flash 1.8s var(--ease-out-soft) both;
+  --animate-orb-spin: orb-spin 9s linear infinite;
+  --animate-orb-breathe: orb-breathe 1.7s ease-in-out infinite;
+  --animate-caret: caret 1s steps(2, start) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes sheet-in {
+    from { opacity: 0.6; transform: translateX(28px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes sheet-out {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(28px); }
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes sheet-down {
+    /* --sheet-drag: how far the sheet was dragged before it was let go. */
+    from { transform: translateY(var(--sheet-drag, 0px)); }
+    to { transform: translateY(100%); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes ai-flow {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+  @keyframes flash {
+    0% { box-shadow: 0 0 0 0 oklch(0.56 0.22 287 / 0.5); }
+    100% { box-shadow: 0 0 0 14px oklch(0.56 0.22 287 / 0); }
+  }
+  @keyframes orb-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes orb-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
+  @keyframes caret {
+    to { visibility: hidden; }
+  }
+}
+
+:root {
+  --ai-gradient: linear-gradient(
+    100deg,
+    oklch(0.6 0.24 292) 0%,
+    oklch(0.63 0.2 262) 34%,
+    oklch(0.76 0.14 205) 68%,
+    oklch(0.6 0.24 292) 100%
+  );
+  --ai-violet: oklch(0.6 0.24 292);
+  --ai-blue: oklch(0.64 0.2 258);
+  --ai-cyan: oklch(0.8 0.13 200);
+  --ai-rose: oklch(0.74 0.19 350);
+
+  /* The light the whole app sits in. */
+  --aurora:
+    radial-gradient(64rem 40rem at 4% -12%, oklch(0.86 0.12 295 / 0.75), transparent 64%),
+    radial-gradient(56rem 36rem at 104% -6%, oklch(0.88 0.1 212 / 0.7), transparent 62%),
+    radial-gradient(52rem 38rem at 74% 112%, oklch(0.9 0.09 345 / 0.5), transparent 64%),
+    radial-gradient(40rem 30rem at -6% 100%, oklch(0.92 0.07 250 / 0.45), transparent 62%);
+
+  /* Safe areas: real devices report them; the desktop phone preview sets its own. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Doctor / category hues. Usage: data-hue="teal" then bg-(--hue-soft), text-(--hue-ink) ... */
+[data-hue] {
+  --hue: oklch(0.62 0.02 265);
+  --hue-ink: oklch(0.42 0.02 265);
+  --hue-soft: oklch(0.965 0.004 265);
+  --hue-line: oklch(0.9 0.008 265);
+}
+[data-hue="sky"] { --hue: oklch(0.66 0.14 235); --hue-ink: oklch(0.43 0.12 240); --hue-soft: oklch(0.962 0.026 235); --hue-line: oklch(0.89 0.055 235); }
+[data-hue="teal"] { --hue: oklch(0.66 0.12 188); --hue-ink: oklch(0.41 0.085 195); --hue-soft: oklch(0.962 0.028 190); --hue-line: oklch(0.88 0.055 190); }
+[data-hue="violet"] { --hue: oklch(0.6 0.19 295); --hue-ink: oklch(0.43 0.16 295); --hue-soft: oklch(0.962 0.024 295); --hue-line: oklch(0.89 0.055 295); }
+[data-hue="amber"] { --hue: oklch(0.77 0.15 75); --hue-ink: oklch(0.46 0.1 62); --hue-soft: oklch(0.968 0.04 85); --hue-line: oklch(0.89 0.085 85); }
+[data-hue="rose"] { --hue: oklch(0.66 0.19 10); --hue-ink: oklch(0.46 0.16 12); --hue-soft: oklch(0.965 0.022 12); --hue-line: oklch(0.9 0.055 12); }
+[data-hue="emerald"] { --hue: oklch(0.66 0.15 160); --hue-ink: oklch(0.41 0.095 160); --hue-soft: oklch(0.962 0.034 160); --hue-line: oklch(0.88 0.065 160); }
+[data-hue="indigo"] { --hue: oklch(0.56 0.2 270); --hue-ink: oklch(0.42 0.17 270); --hue-soft: oklch(0.96 0.024 270); --hue-line: oklch(0.89 0.055 270); }
+[data-hue="orange"] { --hue: oklch(0.71 0.17 50); --hue-ink: oklch(0.47 0.135 45); --hue-soft: oklch(0.965 0.03 55); --hue-line: oklch(0.9 0.065 55); }
+[data-hue="slate"] { --hue: oklch(0.6 0.028 262); --hue-ink: oklch(0.4 0.028 262); --hue-soft: oklch(0.962 0.008 262); --hue-line: oklch(0.9 0.014 262); }
+
+@layer base {
+  html {
+    font-size: 14px;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-canvas);
+    background-image: var(--aurora);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.008em;
+    font-feature-settings: "ss01", "cv11";
+    overscroll-behavior: none;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.022em;
+  }
+  ::selection {
+    background: oklch(0.56 0.22 287 / 0.2);
+  }
+  /* One consistent, visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid oklch(0.56 0.22 287 / 0.55);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  button, [role="button"], summary, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.2 0.025 280 / 0.16) transparent;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--color-ink-3);
+  }
+  /* Keep browser autofill from repainting fields blue. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-ink);
+    box-shadow: 0 0 0 1000px var(--color-surface) inset, var(--shadow-xs);
+    caret-color: var(--color-ink);
+  }
+}
+
+/* Numbers that line up (times, counts, document numbers). */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The display serif, set the way it should be: for greetings and page titles only. */
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  line-height: 1.06;
+}
+
+/* The app's light as a background, for surfaces that are not the page body (the phone preview). */
+@utility aurora {
+  background-color: var(--color-canvas);
+  background-image: var(--aurora);
+}
+
+/* Frosted glass: bars, docks and floating controls that sit over content. */
+@utility glass {
+  background-color: oklch(1 0 0 / 0.74);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.65),
+    0 0 0 1px oklch(0.25 0.04 280 / 0.06),
+    var(--shadow-md);
+}
+
+/* Text painted with the AI gradient. */
+@utility text-ai {
+  background-image: var(--ai-gradient);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Solid AI gradient fill (icons, buttons, small marks). */
+@utility bg-ai {
+  background-image: var(--ai-gradient);
+  background-size: 200% 100%;
+}
+
+/* A 1px gradient border around any rounded surface: the "AI is here" frame. */
+@utility ai-frame {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: var(--ai-frame-width, 1px);
+    background: var(--ai-gradient);
+    background-size: 200% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    opacity: var(--ai-frame-opacity, 1);
+    transition: opacity 220ms ease;
+  }
+}
+
+/* The frame flows while the AI is working. */
+@utility ai-working {
+  &::before {
+    animation: var(--animate-ai-flow);
+  }
+}
+
+/* A line of text that shimmers while the AI works ("Reading your message…"). */
+@utility shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-ink-3) 0%,
+    var(--color-ink-3) 38%,
+    var(--ai-violet) 50%,
+    var(--color-ink-3) 62%,
+    var(--color-ink-3) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+/* Loading placeholder with a soft travelling highlight. */
+@utility skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-muted) 25%, var(--color-subtle) 37%, var(--color-muted) 63%);
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Same, tinted: "the AI is reading". */
+@utility skeleton-ai {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    oklch(0.95 0.028 290) 25%,
+    oklch(0.972 0.022 225) 37%,
+    oklch(0.95 0.028 290) 63%
+  );
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The orb: MJ AI's presence. A swirl of the aurora colours under a glass highlight.
+   Size it with width/height; set --orb-blur to about 14% of the size. data-state="thinking"
+   makes it spin faster and breathe.
+   --------------------------------------------------------------------------------------------- */
+.orb {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px;
+  background: oklch(0.95 0.04 285);
+  box-shadow:
+    inset 0 0 0 0.5px oklch(1 0 0 / 0.7),
+    0 1px 2px oklch(0.4 0.2 287 / 0.25),
+    0 var(--orb-glow-y, 6px) var(--orb-glow, 18px) -4px oklch(0.6 0.24 292 / 0.5);
+  transform: translateZ(0);
+}
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    var(--ai-violet),
+    var(--ai-blue),
+    var(--ai-cyan),
+    var(--ai-rose),
+    var(--ai-violet)
+  );
+  filter: blur(var(--orb-blur, 4px));
+  animation: var(--animate-orb-spin);
+}
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(58% 44% at 32% 22%, oklch(1 0 0 / 0.9), transparent 72%),
+    radial-gradient(72% 60% at 72% 92%, oklch(0.42 0.2 287 / 0.3), transparent 70%);
+}
+.orb[data-state="thinking"] {
+  animation: var(--animate-orb-breathe);
+}
+.orb[data-state="thinking"]::before {
+  animation-duration: 2.2s;
+}
+
+/* A phone shows no scrollbars; neither does the phone preview on a computer. */
+[data-view="mobile"] * {
+  scrollbar-width: none;
+}
+[data-view="mobile"] *::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Radix: animate open/close from data-state. */
+.overlay[data-state="open"] { animation: var(--animate-overlay-in); }
+.overlay[data-state="closed"] { animation: var(--animate-overlay-out); }
+.dialog[data-state="open"] { animation: var(--animate-pop-in); }
+.dialog[data-state="closed"] { animation: var(--animate-overlay-out); }
+.sheet[data-state="open"] { animation: var(--animate-sheet-in); }
+.sheet[data-state="closed"] { animation: var(--animate-sheet-out); }
+.sheet-bottom[data-state="open"] { animation: var(--animate-sheet-up); }
+.sheet-bottom[data-state="closed"] { animation: var(--animate-sheet-down); }
+.popover[data-state="open"], .popover[data-state="delayed-open"], .popover[data-state="instant-open"] {
+  animation: var(--animate-pop-in);
+}
+
+/* Sonner toasts, matched to the system. */
+[data-sonner-toaster] {
+  --normal-bg: oklch(0.2 0.025 280 / 0.94);
+  --normal-text: oklch(0.98 0 0);
+  --normal-border: transparent;
+  font-family: var(--font-sans) !important;
+}
+[data-sonner-toast] {
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-lg) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-size: 13.5px !important;
+  padding: 13px 16px !important;
+}
+[data-sonner-toast] [data-description] {
+  color: oklch(0.82 0.01 280) !important;
+}
+[data-sonner-toast] [data-button] {
+  background: oklch(1 0 0 / 0.16) !important;
+  color: oklch(0.98 0 0) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+}

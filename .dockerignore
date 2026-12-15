@@ -1,0 +1,18 @@
+# Secrets and patient data never go into the image.
+.env*
+!.env.example
+catalog/
+excel/
+.parity/
+.backups/
+supabase/.temp/
+supabase/.branches/
+
+node_modules/
+.next/
+coverage/
+.git/
+tests/
+scripts/
+deploy/
+*.log

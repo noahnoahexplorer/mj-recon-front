@@ -1,0 +1,14 @@
+# MJ Desk on a shared VPS: copy next to the official supabase/docker/docker-compose.yml and set
+# COMPOSE_FILE=docker-compose.yml:docker-compose.override.yml in its .env.
+#
+# Only five services are started, by name (see deploy/README.md): db auth rest realtime api-gw.
+# Storage, edge functions, Studio and the pooler are not used by MJ Desk and are never started.
+# Nothing listens on a public interface: the gateway is on 127.0.0.1 behind nginx, and the database
+# port exists only on 127.0.0.1 for migrations and backups through an SSH tunnel.
+services:
+  db:
+    ports:
+      - "127.0.0.1:54322:5432"
+  api-gw:
+    ports: !override
+      - "127.0.0.1:8100:8000/tcp"
